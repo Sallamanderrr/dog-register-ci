@@ -156,8 +156,26 @@ package Register;
     
     //-----------------------------------------------------------------------------
     // give dog to owner
-    
-
+        private void giveDogToOwner() {
+            String dogInput = userInput.inputString("Enter the name of the dog");
+            Dog dog = findDogName(dogInput);
+            if (dog == null) {
+                System.out.println("Error: no dog with that name");
+                return;
+            }
+            if (dog.getOwner() != null) {
+                System.out.println("Error: the dog already has an owner");
+                return;
+            }
+            String ownerInput = userInput.inputString("Enter the name of the owner");
+            Owner owner = findOwner(ownerInput);
+            if (owner == null) {
+                System.out.println("Error: no owner with that name");
+                return;
+            }
+            owner.addDog(dog);
+            System.out.println(owner.getName() + " now owns " + dog);
+        }
 
         private Owner findOwner(String ownerName) {
             for (Owner owner : ownerList) {
@@ -275,6 +293,9 @@ package Register;
                     addOwnerToList();
                     break;
                 case "6":
+                case "give dog":
+                    giveDogToOwner();
+                    break;
                 case "7":
                 case "list owners":
                     listOwner();
